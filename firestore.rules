@@ -1,0 +1,49 @@
+rules_version = '2';
+
+// Alone Management Pro - Firestore Security Rules
+//
+// Model: every user's financial data lives under /users/{uid}/... .
+// Only that signed-in user (request.auth.uid == uid) may touch their own
+// subtree, and only the exact shapes the app really writes are accepted
+// (js/app.js -> saveToCloud): the root doc {settings, categories, wallets,
+// _syncedAt} and the seven synced sub-collections. Everything else —
+// including any unknown collection an attacker might try to create — is
+// denied by default.
+//
+// Deploy with:  firebase deploy --only firestore:rules
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    // Keep in sync with SUBCOLS in js/app.js (npm run check verifies this).
+    function isSyncedCollection(col) {
+      return col in ['transactions', 'trips', 'savings', 'loans',
+                     'lentMoneys', 'subscriptions', 'investments'];
+    }
+
+    // Root user document (settings / categories / wallets snapshot)
+    match /users/{uid} {
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(['settings', 'categories', 'wallets', '_syncedAt']);
+
+      // /users/{uid}/<collection>/<docId>
+      match /{col}/{docId} {
+        allow read, delete: if isOwner(uid) && isSyncedCollection(col);
+        allow create, update: if isOwner(uid)
+          && isSyncedCollection(col)
+          && docId.size() > 0 && docId.size() <= 64
+          && request.resource.data.size() <= 60;   // sanity cap on number of fields
+      }
+    }
+
+    // Default deny for absolutely everything else in the database.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

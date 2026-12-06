@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy — Alone Management Pro</title>
+    <style>
+        body { background: #0b0e14; color: #e2e8f0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.65; margin: 0; padding: 24px 16px; }
+        .container { max-width: 780px; margin: 0 auto; background: #151b23; border: 1px solid rgba(148, 163, 184, 0.2); border-radius: 18px; padding: 28px 24px; }
+        h1 { margin-top: 0; font-size: 1.75rem; color: #ffffff; }
+        h2 { margin-top: 1.75rem; font-size: 1.15rem; color: #60a5fa; }
+        p, li { color: #cbd5e1; font-size: 0.95rem; }
+        ul { padding-left: 20px; }
+        a { color: #60a5fa; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .badge { display: inline-block; background: rgba(59, 130, 246, 0.15); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.3); padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; margin-bottom: 12px; }
+        .footer { margin-top: 28px; padding-top: 16px; border-top: 1px solid rgba(148, 163, 184, 0.15); font-size: 0.85rem; color: #94a3b8; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <span class="badge">Alone Management Pro</span>
+        <h1>Privacy Policy</h1>
+        <p><strong>Effective Date:</strong> December 6, 2026<br>
+        <strong>Developer:</strong> B.G.P Akarshana<br>
+        <strong>Contact:</strong> <a href="mailto:bgpakarshana@gmail.com">bgpakarshana@gmail.com</a></p>
+
+        <p>Alone Management Pro ("the App") is a personal finance manager designed to help you track income, expenses, budgets, loans, savings goals, trips, subscriptions, and investments while keeping your financial records under your control.</p>
+
+        <h2>1. Local-First &amp; Encrypted Storage</h2>
+        <ul>
+            <li>By default, your financial data and receipt images are stored locally on your device.</li>
+            <li>The App requires you to create a 6+ digit PIN. Your local financial data and local receipt cache are encrypted at rest using AES-GCM with a key derived from your PIN via PBKDF2.</li>
+            <li>If you enable optional biometric unlock on supported devices, it uses WebAuthn platform authentication only to unwrap your local encryption key on-device; biometric data never leaves your device.</li>
+        </ul>
+
+        <h2>2. Optional Cloud Sync &amp; Account Information</h2>
+        <ul>
+            <li>Cloud Sync is strictly optional. If you choose to register or sign in, we use <strong>Google Firebase Authentication</strong> (email address and authentication UID) to identify your account.</li>
+            <li>When signed in, your financial entries (transactions, trips, savings, loans, lent moneys, subscriptions, investments, wallets, categories, and settings) are stored in <strong>Google Cloud Firestore</strong>, and uploaded receipt images are stored in <strong>Google Firebase Storage</strong> under your private user path, protected by owner-only access rules.</li>
+            <li>Your PIN and biometric credentials are <strong>never</strong> uploaded to the cloud.</li>
+        </ul>
+
+        <h2>3. Diagnostics &amp; Analytics</h2>
+        <p>The App uses Firebase Analytics to understand basic app usage and stability. No financial transaction amounts, notes, or receipt images are sent as analytics events.</p>
+
+        <h2>4. Market Data &amp; Currency Requests</h2>
+        <p>When you use the Live Currency Converter or Investment Price Tracker, the App fetches public exchange rates and market quotes directly from third-party public APIs (such as jsDelivr currency data, CoinGecko, Yahoo Finance, and Metals.live). Only requested currency codes or asset ticker symbols are sent — never your personal or account information.</p>
+
+        <h2>5. Data Sharing &amp; Selling</h2>
+        <p>We do <strong>not</strong> sell, rent, or trade your personal or financial data to third parties or advertisers. Data is only processed by Google Firebase infrastructure solely to provide authentication, cloud synchronization, receipt storage, and analytics when you use those features.</p>
+
+        <h2>6. Data Retention &amp; Deletion</h2>
+        <ul>
+            <li><strong>Local data:</strong> You can export backups (JSON/CSV) or permanently erase all local app data anytime from <em>Settings → Data Management → Reset All Data</em>, or by uninstalling the App.</li>
+            <li><strong>Cloud account &amp; cloud data:</strong> You can permanently delete your Firebase account and all associated cloud records and receipt images directly inside the App via <em>Settings → Cloud Account → Delete Account &amp; Cloud Data</em>, or by following the instructions on our <a href="./account-deletion.html">Account Deletion page</a>.</li>
+        </ul>
+
+        <h2>7. Children's Privacy</h2>
+        <p>The App is not directed to children under the age of 13, and we do not knowingly collect personal information from children under 13.</p>
+
+        <h2>8. Changes to This Policy</h2>
+        <p>We may update this Privacy Policy from time to time. Updates will be posted on this page with an updated effective date.</p>
+
+        <div class="footer">
+            <a href="./index.html">Open App</a> · <a href="./account-deletion.html">Account Deletion</a> · <a href="mailto:bgpakarshana@gmail.com">bgpakarshana@gmail.com</a>
+        </div>
+    </div>
+</body>
+</html>

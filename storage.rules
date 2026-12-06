@@ -1,0 +1,34 @@
+rules_version = '2';
+
+// Alone Management Pro - Storage Security Rules
+//
+// Model: receipt images live at receipts/{uid}/<file> (js/app.js uploads
+// receipts/<uid>/<timestamp>.jpg). Only the signed-in owner may read,
+// upload or delete their own receipts. Uploads: < 2 MB and an image type.
+//
+// Deploy with:  firebase deploy --only storage:rules
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    match /receipts/{uid}/{fileName} {
+      allow read, delete: if isOwner(uid);
+
+      // request.resource only exists when something is being written,
+      // so size/type checks are limited to create/update.
+      allow create, update: if isOwner(uid)
+        && request.resource.size < 2 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|png|webp)')
+        && fileName.size() <= 128;
+    }
+
+    // Default deny for everything else in the bucket.
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

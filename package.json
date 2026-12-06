@@ -1,0 +1,95 @@
+{
+  "name": "alone-management-pro",
+  "version": "6.0.0",
+  "description": "Personal Finance Manager - Track income, expenses, loans, savings & trips",
+  "main": "electron-main.js",
+  "author": "Alone Management",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "check": "node scripts/check-integrity.js",
+    "dist": "electron-builder",
+    "build:win": "npm run check && electron-builder --win --x64",
+    "build:linux": "npm run check && electron-builder --linux --x64",
+    "build:mac": "npm run check && electron-builder --mac",
+    "build:all-desktop": "npm run check && electron-builder --win --linux",
+    "prepare:www": "node scripts/prepare-www.js",
+    "cap:android": "npm run check && npm run prepare:www && npx cap add android && npx cap sync android",
+    "cap:sync:android": "npm run check && npm run prepare:www && npx cap sync android",
+    "cap:ios": "npm run check && npm run prepare:www && npx cap add ios && npx cap sync ios",
+    "cap:sync": "npm run check && npm run prepare:www && npx cap sync",
+    "cap:open-android": "npx cap open android",
+    "cap:open-ios": "npx cap open ios"
+  },
+  "devDependencies": {
+    "electron": "^32.2.5",
+    "electron-builder": "^24.13.3"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/cli": "^6.1.2",
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/ios": "^6.1.2"
+  },
+  "build": {
+    "appId": "com.alone.management.pro",
+    "productName": "Alone Management Pro",
+    "copyright": "Copyright © 2025 Alone Management",
+    "files": [
+      "index.html",
+      "manifest.json",
+      "sw.js",
+      "icon.jpg",
+      "privacy-policy.html",
+      "account-deletion.html",
+      "electron-main.js",
+      "js/**/*",
+      "icons/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "icons/windows/app.ico",
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Alone Management Pro",
+      "installerIcon": "icons/windows/app.ico",
+      "uninstallerIcon": "icons/windows/app.ico"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb",
+        "rpm"
+      ],
+      "icon": "icons/linux/alone-management.png",
+      "category": "Office",
+      "description": "Personal Finance Manager"
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "icon": "icons/android/playstore-icon.png",
+      "category": "public.app-category.finance"
+    }
+  }
+}
