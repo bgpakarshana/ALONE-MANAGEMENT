@@ -1,7 +1,7 @@
-node_modules/
-dist/
-www/
-ios/
+/node_modules/
+/dist/
+/www/
+/ios/
 release.keystore
 *.keystore
 *.jks
@@ -9,13 +9,13 @@ release.keystore
 AloneManagement_OFFLINE.html
 
 # Android build artifacts & secrets (native config/manifests/icons ARE tracked)
-android/.gradle/
-android/build/
-android/app/build/
-android/local.properties
-android/app/src/main/assets/public/
-android/capacitor-cordova-android-plugins/
-android/app/release/
-android/app/debug/
-android/app/*.keystore
-android/app/*.jks
+/android/.gradle/
+/android/build/
+/android/app/build/
+/android/local.properties
+/android/app/src/main/assets/public/
+/android/capacitor-cordova-android-plugins/
+/android/app/release/
+/android/app/debug/
+/android/app/*.keystore
+/android/app/*.jks
