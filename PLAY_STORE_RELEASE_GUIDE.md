@@ -30,9 +30,10 @@
 
 ## 2. One-Time Setup You Need to Do (GitHub + Play Console)
 
-### Step A: Enable GitHub Pages (1 click)
-1. Open **https://github.com/bgpakarshana/ALONE-MANAGEMENT/settings/pages**
-2. Under **Build and deployment → Source**, select **GitHub Actions**.
+### Step A: Host Privacy Policy & Account Deletion Pages (Required by Play Store)
+Your repository is currently **Private**. On GitHub Free, GitHub Pages only works on **Public** repositories (or GitHub Pro):
+- **Option 1 (GitHub Pages):** Make a separate public repo for `privacy-policy.html` & `account-deletion.html` (or switch this repo to Public), then go to **Settings → Pages → Source: GitHub Actions**. Every push will auto-deploy `www/`.
+- **Option 2 (Netlify / Cloudflare Pages — Free for Private Repos):** Download the `alone-management-web-www-*` artifact from Actions (or connect Netlify/Cloudflare directly to this repo with publish directory `www` and build command `npm run check && npm run prepare:www`). Update `privacyPolicyUrl` & `accountDeletionUrl` in `js/app.js` and `index.html` if you use a custom Netlify/Cloudflare URL.
 
 ### Step B: Create an Android Upload Keystore (run once on your PC)
 ```powershell
