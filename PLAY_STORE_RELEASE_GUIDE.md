@@ -3,14 +3,18 @@
 ## 1. What Was Configured Automatically
 
 1. **Android Play Store Project (`android/`)**
-   - `packageName` / `applicationId`: `com.alone.management.pro`
-   - `compileSdkVersion = 35`, `targetSdkVersion = 35` (Android 15 — Google Play compliant), `minSdkVersion = 23`
-   - Security hardening in `android/app/src/main/AndroidManifest.xml`:
-     - `android:allowBackup="false"` (prevents cloud/adb backup of encrypted local financial storage)
-     - `android:usesCleartextTraffic="false"` (HTTPS-only traffic)
-     - Minimal permissions only (`INTERNET`, `ACCESS_NETWORK_STATE`)
-   - Real app launcher icons copied from `icons/android/mipmap-*`
-   - Release signing config in `android/app/build.gradle` reading keystore & passwords from environment variables (no secrets in git).
+   - **Android Play Store Project (`android/`)**
+     - `packageName` / `applicationId`: `com.alone.management.pro`
+     - `compileSdkVersion = 35`, `targetSdkVersion = 35` (Android 15 — Google Play compliant), `minSdkVersion = 23`
+     - Edge-to-edge system bar inset handling + Android hardware Back button support in `MainActivity.java` & `js/app.js`
+     - R8 code shrinking & resource shrinking enabled (`minifyEnabled true`, `shrinkResources true`) with `proguard-rules.pro`
+     - Security hardening in `android/app/src/main/AndroidManifest.xml` + `network_security_config.xml`:
+       - `android:allowBackup="false"` (prevents cloud/adb backup of encrypted local financial storage)
+       - `android:usesCleartextTraffic="false"` (HTTPS-only traffic)
+       - Android 11+ `<queries>` for external `https` and `mailto` links
+       - Minimal permissions only (`INTERNET`, `ACCESS_NETWORK_STATE`)
+     - Real app launcher icons copied from `icons/android/mipmap-*` + `1024×500` `icons/android/feature-graphic.png`
+     - Release signing config in `android/app/build.gradle` reading keystore & passwords from environment variables (no secrets in git).
 
 2. **Play Store Policy Compliance Inside the App**
    - **In-app Account & Cloud Data Deletion** (`Settings → Cloud Account → Delete Account & Cloud Data`): Permanently deletes all Firestore collections, Storage receipts, and the Firebase Auth user (with password re-authentication if required).
@@ -59,9 +63,16 @@ Google Play requires the **very first** `.aab` for a new app to be uploaded manu
 2. Create your app in **Google Play Console** (`Alone Management Pro`), upload that first `.aab` to **Internal testing** (or Production), fill in:
    - **Privacy Policy URL**: `https://bgpakarshana.github.io/ALONE-MANAGEMENT/privacy-policy.html`
    - **App Access / Account Deletion URL**: `https://bgpakarshana.github.io/ALONE-MANAGEMENT/account-deletion.html`
-   - **Store Graphics**: `icons/android/playstore-icon.png` (512×512) and `icons/android/feature-graphic.png` (1024×500)
+   - **Store Graphics**: `icons/android/playstore-icon.png` (512×512), `icons/android/feature-graphic.png` (1024×500), and **at least 2 phone screenshots** (9:16 portrait, e.g. `1080×1920`, taken from your device/emulator).
    - **Data Safety**:
      - Financial info / User info (Email if user enables optional Cloud Sync; encrypted in transit via HTTPS; users can delete account & data in-app or via web request; not shared with third-party advertisers; not sold).
+   - **App Content Declarations (Play Console → Policy → App content)**:
+     - **Financial features**: Declare as personal expense/budget tracker only (no lending, banking, brokerage, or crypto exchange features).
+     - **Ads**: No ads.
+     - **Target audience**: 13+ / 18+ (not designed for children).
+     - **App access**: Explain that users set a 6-digit PIN on first launch (no preset password needed for offline mode; optionally provide a demo email/password if testing Cloud Sync).
+   - **Closed Testing Gate (Personal Play Developer Accounts)**: New personal developer accounts must run a Closed Test with **12 opted-in testers for 14 continuous days** before applying for Production access.
+   - **Firebase note**: The app uses the Firebase Web JS SDK inside Capacitor WebView (`https://localhost` must stay in Firebase Auth → Authorized domains). `google-services.json` is not required unless you add native Android Firebase plugins later.
 3. After the first `.aab` is registered in Play Console, **every future push to GitHub `main` automatically builds and publishes a new `.aab` to Play Console!**
 
 ---

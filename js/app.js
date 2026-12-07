@@ -6007,5 +6007,28 @@ createApp({
             }
         });
         if (!navigator.onLine) showOffline();
+
+        // Android hardware back button / gesture handler (called from MainActivity.java)
+        window.__handleAndroidBack = () => {
+            const tdlBtn = document.getElementById('tdl-cancel') || document.getElementById('tdl-ok');
+            if (document.getElementById('tdl-backdrop') && tdlBtn) { tdlBtn.click(); return true; }
+            const tsd = document.getElementById('tsd-backdrop');
+            if (tsd) { tsd.click(); return true; }
+            if (this.showForgotPin) { this.showForgotPin = false; return true; }
+            if (!this.isAuthenticated) return false;
+            if (this.viewingReceiptUrl) { this.viewingReceiptUrl = null; return true; }
+            if (this.showFbModal) { this.showFbModal = false; return true; }
+            if (this.showPinSetup) { this.showPinSetup = false; return true; }
+            if (this.showPinOff) { this.showPinOff = false; return true; }
+            for (const k of Object.keys(this.modals || {})) {
+                if (this.modals[k]) { this.modals[k] = false; return true; }
+            }
+            if (this.drawerOpen) { this.drawerOpen = false; return true; }
+            if (this.currentSection && this.currentSection !== 'dashboard') {
+                this.currentSection = 'dashboard';
+                return true;
+            }
+            return false;
+        };
     }
 }).component('app-date', AppDate).component('app-time', AppTime).mount('#app');
