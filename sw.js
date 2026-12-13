@@ -15,7 +15,7 @@
 //  * Install now really waits for every cache.put(); push payload parsing
 //    can no longer throw.
 // ============================================================
-const V = 'alone-v11-cap8-playstore';
+const V = 'alone-v12-cap8-playstore';
 const APP  = V + '-app';
 const LIBS = V + '-libs';
 

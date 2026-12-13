@@ -47,4 +47,25 @@
   window.uiAlert   = function(m,o){ o=o||{}; o.kind='alert';   return dialog(m,o); };
   // any leftover native alert() calls also get themed (non-blocking)
   window.alert = function(m){ window.uiAlert(m); };
+
+  // Casual DevTools / View-Source deterrent on web (keeps copy/paste working in inputs)
+  if (typeof document !== 'undefined') {
+    document.addEventListener('contextmenu', function(e) {
+      if (e.target && e.target.closest && e.target.closest('input, textarea, [contenteditable="true"]')) return;
+      e.preventDefault();
+    });
+    document.addEventListener('keydown', function(e) {
+      var k = (e.key || '').toUpperCase();
+      var ctrl = e.ctrlKey || e.metaKey;
+      if (
+        k === 'F12' ||
+        (ctrl && e.shiftKey && (k === 'I' || k === 'J' || k === 'C' || k === 'K')) ||
+        (ctrl && e.altKey && (k === 'I' || k === 'J' || k === 'C')) ||
+        (ctrl && (k === 'U' || k === 'S'))
+      ) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    }, true);
+  }
 })();
