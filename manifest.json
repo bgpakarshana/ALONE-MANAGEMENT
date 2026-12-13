@@ -1,7 +1,7 @@
 {
   "name": "Alone Management Pro",
   "short_name": "AloneMgt",
-  "description": "Personal Finance Manager - Track income, expenses, loans, savings & trips",
+  "description": "Personal Finance Tracker - Track income, expenses, budgets, EMIs, savings & trips (tracking only)",
   "start_url": "./index.html",
   "id": "./index.html",
   "display": "standalone",

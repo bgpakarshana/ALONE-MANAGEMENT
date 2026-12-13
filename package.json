@@ -1,7 +1,7 @@
 {
   "name": "alone-management-pro",
   "version": "6.0.0",
-  "description": "Personal Finance Manager - Track income, expenses, loans, savings & trips",
+  "description": "Personal Finance Tracker - Track income, expenses, budgets, EMIs, savings & trips (tracking only)",
   "main": "electron-main.js",
   "author": "Alone Management",
   "license": "MIT",
@@ -26,10 +26,12 @@
     "electron-builder": "^24.13.3"
   },
   "dependencies": {
-    "@capacitor/android": "^6.1.2",
-    "@capacitor/cli": "^6.1.2",
-    "@capacitor/core": "^6.1.2",
-    "@capacitor/ios": "^6.1.2"
+    "@capacitor/android": "^8.7.1",
+    "@capacitor/cli": "^8.7.1",
+    "@capacitor/core": "^8.7.1",
+    "@capacitor/filesystem": "^8.1.6",
+    "@capacitor/ios": "^8.7.1",
+    "@capacitor/share": "^8.0.3"
   },
   "build": {
     "appId": "com.alone.management.pro",

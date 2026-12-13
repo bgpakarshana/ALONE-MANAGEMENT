@@ -43,7 +43,7 @@ const PDF_AR = {
 
 const TRANSLATIONS = {
     en: {
-        nav_dashboard: "Dashboard", nav_wallet: "Transactions", nav_loans: "Loans & Credit",
+        nav_dashboard: "Dashboard", nav_wallet: "Transactions", nav_loans: "Debt & EMI Tracker",
         nav_trips: "Trips", nav_savings: "Savings", nav_reports: "Analytics",
         nav_settings: "Settings", nav_lock: "Lock App", nav_converter: "Converter", nav_investments: "Investments",
         welcome: "Welcome Back", subtitle: "Secure Personal Finance",
@@ -57,12 +57,12 @@ const TRANSLATIONS = {
         search_placeholder: "Search by note or category...",
         start_date: "Start Date", end_date: "End Date",
         no_results: "No transactions found in this range.",
-        loans_title: "Loans & Credit", loans_desc: "Track your debts and repayments.",
-        add_loan: "Add Loan/Card", total_debt: "Total Outstanding Debt",
-        monthly_liability: "Monthly Installments", no_loans: "You are debt-free! 🎉",
-        installment: "Installment", remaining: "Remaining",
-        paid_months: "Paid", pay_installment: "Pay Installment",
-        loan_paid: "Loan Fully Paid! 🎉",
+        loans_title: "Debt & EMI Tracker", loans_desc: "Log your existing debts and repayment progress (tracking only).",
+        add_loan: "Add Debt / EMI", total_debt: "Total Outstanding Debt",
+        monthly_liability: "Monthly EMIs", no_loans: "You are debt-free! 🎉",
+        installment: "Monthly EMI", remaining: "Remaining",
+        paid_months: "Logged", pay_installment: "Log Repayment",
+        loan_paid: "Debt Marked Paid! 🎉",
         trips_title: "Trip Planner", trips_desc: "Manage trip budgets separately.",
         create_trip: "Create Trip", no_trips: "No trips yet. Plan your next adventure!",
         budget: "Budget", spent: "Spent", left: "Left", add_record: "Add Record",
@@ -85,7 +85,7 @@ const TRANSLATIONS = {
         save_btn_short: "Save",
         current_pin_ph: "Current PIN", new_pin_ph: "New PIN (6+ digits)", confirm_pin_ph: "Confirm PIN",
         note_ph: "Short description...", trip_name_ph: "e.g. Trip to Ella",
-        goal_name_ph: "e.g. New Laptop", loan_name_ph: "e.g. HNB Personal Loan",
+        goal_name_ph: "e.g. New Laptop", loan_name_ph: "e.g. Bank EMI / Card Balance",
         add_transaction: "Add Transaction", edit_transaction: "Edit Transaction",
         expense: "Expense", date: "Date", time: "Time", amount: "Amount",
         category: "Category", note: "Note", link_goal: "Link to Trip / Goal",
@@ -94,17 +94,17 @@ const TRANSLATIONS = {
         trip_prefix: "Trip:", sav_prefix: "Goal:",
         trip_name: "Trip Name", budget_alloc: "Budget Allocation", start_planning: "Start Planning",
         goal_name: "Goal Name", target_amount: "Target Amount", create_goal: "Create Goal",
-        loan_name_lbl: "Name / Bank", loan_type: "Type", principal: "Principal Amount",
+        loan_name_lbl: "Name / Institution", loan_type: "Category", principal: "Principal Amount",
         interest_rate: "Interest Rate (% /Year)", duration: "Duration (Months)",
-        est_installment: "Estimated Monthly Installment:",
-        total_payback: "Total Payback:", calc_preview: "Calculate Preview", add_loan_btn: "Add Loan",
-        personal_loan: "Personal Loan", credit_card: "Credit Card",
-        vehicle_loan: "Vehicle Loan", mortgage: "Mortgage",
+        est_installment: "Estimated Monthly EMI:",
+        total_payback: "Total Repayment:", calc_preview: "Calculate Preview", add_loan_btn: "Save Debt Record",
+        personal_loan: "Personal EMI / Debt", credit_card: "Credit Card Balance",
+        vehicle_loan: "Vehicle EMI", mortgage: "Home Mortgage EMI",
         tx_saved: "Transaction Saved!", tx_updated: "Transaction Updated!",
         tx_deleted: "Transaction Deleted.", trip_created: "Trip plan created!",
-        goal_created: "Savings goal created!", loan_added: "Loan added!",
-        installment_paid: "Installment Paid & Recorded!",
-        loan_deleted: "Loan deleted.", trip_deleted: "Trip deleted.",
+        goal_created: "Savings goal created!", loan_added: "Debt record added!",
+        installment_paid: "Repayment logged!",
+        loan_deleted: "Debt record deleted.", trip_deleted: "Trip deleted.",
         goal_deleted: "Goal deleted.", pin_updated: "PIN Updated Securely!",
         pin_incorrect: "Current PIN is incorrect!",
         pin_invalid: "Invalid or mismatching PINs.",
@@ -113,8 +113,8 @@ const TRANSLATIONS = {
         pin_security_on: "PIN Security Enabled.", pin_security_off: "PIN Security Disabled.", pin_cannot_disable: "PIN protects your encrypted data and cannot be turned off.",
         budget_saved: "Budget limit saved!",
         generating_pdf: "Generating PDF...", pdf_success: "PDF Downloaded!",
-        confirm_pay: "Pay installment of {{amount}} for {{name}}?",
-        confirm_del_loan: "Delete this loan record?",
+        confirm_pay: "Log repayment of {{amount}} for {{name}}?",
+        confirm_del_loan: "Delete this debt record?",
         confirm_del_trip: "Delete trip? Records will remain.",
         confirm_del_save: "Delete goal? Records will remain.",
         confirm_del_tx: "Delete this transaction?",
@@ -139,23 +139,23 @@ const TRANSLATIONS = {
         wallet_type: "Type", wallet_color: "Color", wallet_icon: "Icon",
         edit_trip: "Edit Trip", edit_goal: "Edit Goal",
         wallet_updated: "Wallet updated!", wallet_added: "Wallet added!",
-        edit_loan_title: "Edit Loan / Card",
-        // Lent Money keys
-        due_opt_title: "Set a due date", due_opt_desc: "Note the date the money should be returned", interest_opt_title: "Add interest", interest_opt_desc: "Charge interest on the money lent", interest_rate: "Interest rate (%)", per_month: "Per month", per_year: "Per year", one_time: "One-time", interest_label: "Interest", total_due: "Total to receive", int_ongoing: "Interest keeps adding daily until fully paid", due_on: "Due", due_today: "Due today", due_in_days: "{{n}} days left", overdue_days: "{{n}} days overdue", select_date: "Select date", select_time: "Select time", set_btn: "Set", cancel_btn: "Cancel", clear_btn: "Clear", today_btn: "Today", now_btn: "Now",
-        lent_money_title: "Lent Money (Owed to Me)", lent_money_desc: "Track money you have lent to friends.",
-        add_lent: "Add Lent Entry", no_lent: "No lent money recorded. Use the button above to add.",
-        lent_to: "Person / Name", lent_amount: "Amount Lent", lent_note: "Note / Reason", lent_date: "Date Lent",
-        lent_to_ph: "e.g. John", lent_note_ph: "e.g. Lunch, Emergency...",
-        mark_paid: "Mark as Paid", lent_paid: "Settled ✓",
-        lent_added: "Lent entry recorded!", lent_deleted: "Entry removed.", lent_marked_paid: "Marked as settled!",
-        confirm_mark_paid: "Mark this as paid/settled?", confirm_del_lent: "Delete this lent money entry?",
-        total_lent: "Total Outstanding Lent",
-        last_paid: "Last paid", last_received: "Last received", payment_history: "Payment history",
-        record_payment: "Record Payment", save_payment: "Save Payment", pay_amount: "Amount",
-        pay_date: "Date", pay_time: "Time", pay_full: "Pay full balance", original_amount: "Lent",
-        received: "Received", still_owed: "Still owed", paid_pct: "Paid", left_pct: "Left",
-        total_given: "Total Lent", total_received: "Total Received", lent_on: "Lent on",
-        edit_lent: "Edit Lent Entry", payment_saved: "Payment recorded!", payment_deleted: "Payment removed.",
+        edit_loan_title: "Edit Debt / EMI Record",
+        // Lent Money / IOU Tracker keys
+        due_opt_title: "Set a due date", due_opt_desc: "Note the date the money should be returned", interest_opt_title: "Track agreed interest", interest_opt_desc: "Calculate simple/accrued interest for your personal records", interest_rate: "Interest rate (%)", per_month: "Per month", per_year: "Per year", one_time: "One-time", interest_label: "Interest", total_due: "Total to receive", int_ongoing: "Interest keeps adding daily until fully settled", due_on: "Due", due_today: "Due today", due_in_days: "{{n}} days left", overdue_days: "{{n}} days overdue", select_date: "Select date", select_time: "Select time", set_btn: "Set", cancel_btn: "Cancel", clear_btn: "Clear", today_btn: "Today", now_btn: "Now",
+        lent_money_title: "Owed to Me (IOU Tracker)", lent_money_desc: "Keep personal notes of money friends owe you.",
+        add_lent: "Add IOU Record", no_lent: "No IOU records yet. Use the button above to add.",
+        lent_to: "Person / Name", lent_amount: "Amount Owed", lent_note: "Note / Reason", lent_date: "Date Recorded",
+        lent_to_ph: "e.g. John", lent_note_ph: "e.g. Lunch, Shared bill...",
+        mark_paid: "Mark as Settled", lent_paid: "Settled ✓",
+        lent_added: "IOU record saved!", lent_deleted: "Entry removed.", lent_marked_paid: "Marked as settled!",
+        confirm_mark_paid: "Mark this as settled?", confirm_del_lent: "Delete this IOU record?",
+        total_lent: "Total Owed to You",
+        last_paid: "Last logged", last_received: "Last received", payment_history: "Repayment history",
+        record_payment: "Log Receipt", save_payment: "Save Record", pay_amount: "Amount",
+        pay_date: "Date", pay_time: "Time", pay_full: "Log full balance", original_amount: "Original",
+        received: "Received", still_owed: "Still owed", paid_pct: "Settled", left_pct: "Left",
+        total_given: "Total Owed", total_received: "Total Received", lent_on: "Recorded on",
+        edit_lent: "Edit IOU Record", payment_saved: "Record saved!", payment_deleted: "Record removed.",
         confirm_del_payment: "Delete this payment record?", pay_too_much: "Amount is more than the remaining balance.",
         // Report wallet filter keys
         report_wallet_filter: "Filter by Wallet", all_wallets_filter: "All Wallets",
@@ -175,7 +175,7 @@ const TRANSLATIONS = {
         sub_upcoming: "Upcoming Payments", sub_all: "All Subscriptions",
         // Investments
         nav_investments: "Investments", nav_converter: "Converter",
-        inv_portfolio: "Investment Portfolio", inv_desc: "Track FDs, Stocks, Crypto & Gold in one place",
+        inv_portfolio: "Portfolio Tracker", inv_desc: "Log FDs, Stocks, Crypto & Gold for personal tracking only",
         inv_add: "Add Investment", inv_edit: "Edit Investment", inv_add_first: "Add First Investment",
         inv_name_lbl: "Investment Name", inv_type_lbl: "Type",
         inv_invested_lbl: "Principal / Invested Amount", inv_current_lbl: "Current Value",
@@ -1378,6 +1378,8 @@ createApp({
             reportRange: 'this_month',
             pdfOpts: { type: 'both', range: 'this_month', from: '', to: '', walletId: '', charts: true, categories: true, details: true, transfers: false, order: 'new' },
             pdfBusy: false,
+            exportBusy: false,
+            restoreBusy: false,
             reportWalletFilter: '',
 
             // Advanced transaction filters
@@ -3698,7 +3700,7 @@ createApp({
                     const loanNames = unpaidLoans.map(l => l.name).join(', ');
                     const dayLabel = daysUntilDue === 0 ? 'Today' : daysUntilDue === 1 ? 'Tomorrow' : `In ${daysUntilDue} days`;
                     this.sendLocalNotif(
-                        `💳 Loan Installment Due — ${dayLabel}!`,
+                        `💳 EMI Due Reminder — ${dayLabel}!`,
                         `${loanNames}: Total ${this.formatMoney(totalDue)} due on day ${loanDueDay}.`,
                         'loan-due'
                     );
@@ -3856,7 +3858,7 @@ createApp({
                         months: parseFloat(this.loanForm.months),
                         monthlyInstallment: this.loanCalcEmi,
                     };
-                    this.showToast('Loan updated!');
+                    this.showToast('Debt record updated!');
                 }
                 this.editingLoanId = null;
             } else {
@@ -4539,18 +4541,111 @@ createApp({
                     txt('Page ' + p + ' of ' + pages, W - M, H - 6.5, { size: 7, color: C.mute, align: 'right' });
                 }
 
-                doc.save('AloneMgt_' + (o.type === 'both' ? 'Statement' : o.type === 'income' ? 'Income' : 'Expense') + '_Report_' + now.toISOString().slice(0, 10) + '.pdf');
+                const pdfFilename = 'AloneMgt_' + (o.type === 'both' ? 'Statement' : o.type === 'income' ? 'Income' : 'Expense') + '_Report_' + now.toISOString().slice(0, 10) + '.pdf';
+                const pdfBuffer = doc.output('arraybuffer');
+                const res = await this.saveOrShareFile({
+                    filename: pdfFilename,
+                    arrayBuffer: pdfBuffer,
+                    mimeType: 'application/pdf',
+                    title: 'Alone Management Pro — PDF Report',
+                    dialogTitle: 'Save or Share PDF Report'
+                });
                 this.modals.pdfOpts = false;
-                this.showToast(this.t('pdf_success'));
+                if (res.canceled) {
+                    this.showToast(this.pdfL('PDF generated — sharing canceled.', 'PDF සැකසුණා — බෙදාගැනීම අවලංගු කළා.'), 'info');
+                } else {
+                    this.showToast(this.t('pdf_success'), 'success');
+                }
             } catch (e) {
                 console.error(e);
-                this.showToast('PDF error: ' + e.message, 'error');
+                this.showToast('PDF export error: ' + (e.message || 'Unknown error'), 'error');
             } finally {
                 this.pdfBusy = false;
             }
         },
 
         // ====== DATA MANAGEMENT ======
+        _isNativeCapacitor() {
+            const cap = window.Capacitor;
+            return !!(cap && typeof cap.isNativePlatform === 'function' && cap.isNativePlatform());
+        },
+        _arrayBufferToBase64(buf) {
+            const bytes = new Uint8Array(buf);
+            let binary = '';
+            const chunk = 0x8000;
+            for (let i = 0; i < bytes.length; i += chunk) {
+                binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+            }
+            return btoa(binary);
+        },
+        // Unified export helper: uses Capacitor Filesystem + Share on Android/iOS
+        // (WebView <a download> + blob URLs are unreliable on Android), and falls
+        // back to standard Blob + ObjectURL download on desktop/web browsers.
+        async saveOrShareFile({ filename, text = null, arrayBuffer = null, mimeType = 'application/octet-stream', title = '', dialogTitle = '', silent = false }) {
+            if (!filename) throw new Error('Missing export filename.');
+            if (text == null && !arrayBuffer) throw new Error('No export content generated.');
+
+            if (this._isNativeCapacitor()) {
+                const cap = window.Capacitor;
+                const Filesystem = cap.Plugins && cap.Plugins.Filesystem;
+                const Share = cap.Plugins && cap.Plugins.Share;
+                if (!Filesystem || typeof Filesystem.writeFile !== 'function') {
+                    throw new Error('Native Filesystem plugin is not available.');
+                }
+
+                const payload = text != null ? text : this._arrayBufferToBase64(arrayBuffer);
+                const writeOpts = {
+                    path: (silent ? 'backups/' : 'exports/') + filename,
+                    data: payload,
+                    directory: silent ? 'DATA' : 'CACHE',
+                    recursive: true
+                };
+                if (text != null) writeOpts.encoding = 'utf8';
+
+                const writeRes = await Filesystem.writeFile(writeOpts);
+                if (!writeRes || !writeRes.uri) {
+                    throw new Error('Device storage did not return a file URI.');
+                }
+
+                if (silent) {
+                    return { ok: true, mode: 'native-silent', uri: writeRes.uri };
+                }
+
+                if (Share && typeof Share.share === 'function') {
+                    try {
+                        await Share.share({
+                            title: title || filename,
+                            files: [writeRes.uri],
+                            dialogTitle: dialogTitle || title || 'Save or Share File'
+                        });
+                        return { ok: true, mode: 'native-share', uri: writeRes.uri };
+                    } catch (err) {
+                        const msg = String((err && err.message) || err || '');
+                        if (msg.toLowerCase().includes('cancel')) {
+                            return { ok: false, canceled: true, uri: writeRes.uri };
+                        }
+                        throw new Error('Could not open Android share sheet: ' + msg);
+                    }
+                }
+                return { ok: true, mode: 'native-file', uri: writeRes.uri };
+            }
+
+            // Browser / PWA / Electron fallback
+            const blob = new Blob([text != null ? text : arrayBuffer], { type: mimeType });
+            const url = URL.createObjectURL(blob);
+            try {
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                a.style.display = 'none';
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+            } finally {
+                setTimeout(() => URL.revokeObjectURL(url), 3000);
+            }
+            return { ok: true, mode: 'web' };
+        },
         // CSV cells starting with = + - @ (optionally after whitespace, a tab
         // or a CR) are "formula injection": Excel/Sheets runs them as a
         // formula when the file is opened, which is how exported CSVs get
@@ -4561,28 +4656,73 @@ createApp({
             if (/^[\s\t\r]*[=+\-@]/.test(s)) s = "'" + s;
             return `"${s.replace(/"/g, '""')}"`;
         },
-        exportData() {
-            const esc = v => this.csvSafe(v);
-            let csv = 'Date,Type,Category,Amount,Wallet,Note\n';
-            this.appData.transactions.forEach(tx => {
-                csv += `${esc(new Date(tx.date).toLocaleDateString())},${esc(tx.type)},${esc(tx.category)},${esc(tx.amount)},${esc(this.walletName(tx.walletId))},${esc(tx.note)}\n`;
-            });
-            const blob = new Blob([csv], { type: 'text/csv' });
-            const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'AloneMgt_Data.csv'; a.click();
+        async exportData() {
+            if (this.exportBusy) return;
+            if (!this.appData.transactions || this.appData.transactions.length === 0) {
+                this.showToast('No transactions available to export.', 'warning');
+                return;
+            }
+            this.exportBusy = true;
+            try {
+                const esc = v => this.csvSafe(v);
+                let csv = 'Date,Type,Category,Amount,Wallet,Note\n';
+                this.appData.transactions.forEach(tx => {
+                    csv += `${esc(new Date(tx.date).toLocaleDateString())},${esc(tx.type)},${esc(tx.category)},${esc(tx.amount)},${esc(this.walletName(tx.walletId))},${esc(tx.note)}\n`;
+                });
+                const filename = `AloneMgt_Data_${new Date().toISOString().slice(0,10)}.csv`;
+                const res = await this.saveOrShareFile({
+                    filename,
+                    text: csv,
+                    mimeType: 'text/csv;charset=utf-8',
+                    title: 'Alone Management Pro — CSV Export',
+                    dialogTitle: 'Save or Share CSV'
+                });
+                if (res.canceled) {
+                    this.showToast('CSV export canceled.', 'info');
+                } else {
+                    this.showToast('📄 CSV exported successfully!', 'success');
+                }
+            } catch (err) {
+                console.error('[Export CSV] failed:', err);
+                this.showToast('CSV export failed: ' + (err?.message || 'Please try again.'), 'error');
+            } finally {
+                this.exportBusy = false;
+            }
         },
-        exportJSON() {
+        async exportJSON(opts = {}) {
+            if (this.exportBusy && !opts.silent) return;
             // appData itself never contains the PIN hash/salt or bioCredentialId
             // any more (see SecurityCore) — so this export can never leak them.
-            const blob = new Blob([JSON.stringify(this.appData)], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a'); a.href = url;
-            a.download = `AloneMgt_Backup_${new Date().toISOString().slice(0,10)}.json`;
-            document.body.appendChild(a); a.click(); a.remove();
-            setTimeout(() => URL.revokeObjectURL(url), 3000);
-            this.appData.settings.lastBackup = new Date().toISOString();
-            this.appData.settings.backupSnoozeUntil = null;
-            this.saveData();
-            this.showToast('💾 Backup downloaded!', 'success');
+            if (!opts.silent) this.exportBusy = true;
+            try {
+                const filename = `AloneMgt_Backup_${new Date().toISOString().slice(0,10)}.json`;
+                const jsonStr = JSON.stringify(this.appData);
+                const res = await this.saveOrShareFile({
+                    filename,
+                    text: jsonStr,
+                    mimeType: 'application/json',
+                    title: 'Alone Management Pro — JSON Backup',
+                    dialogTitle: 'Save or Share Backup',
+                    silent: !!opts.silent
+                });
+                if (res.canceled) {
+                    this.showToast('Backup share canceled — save your JSON file somewhere safe.', 'info');
+                    return;
+                }
+                this.appData.settings.lastBackup = new Date().toISOString();
+                this.appData.settings.backupSnoozeUntil = null;
+                this.saveData();
+                if (res.mode === 'native-silent') {
+                    this.showToast('💾 Auto-backup saved on device. Use Backup JSON to export a copy.', 'info');
+                } else {
+                    this.showToast('💾 Backup ready / saved!', 'success');
+                }
+            } catch (err) {
+                console.error('[Export JSON] failed:', err);
+                this.showToast('Backup export failed: ' + (err?.message || 'Please try again.'), 'error');
+            } finally {
+                if (!opts.silent) this.exportBusy = false;
+            }
         },
 
         // Wallet/subscription colors ultimately land in a Vue :style binding
@@ -4680,22 +4820,41 @@ createApp({
             return out;
         },
         importData() {
-            const file = this.$refs.importFile?.files[0];
-            if (!file) { this.showToast('Please select a JSON file', 'error'); return; }
-            if (file.size > 25 * 1024 * 1024) { this.showToast(this.t('invalid_file'), 'error'); return; }
+            if (this.restoreBusy) return;
+            const input = this.$refs.importFile;
+            const file = input?.files?.[0];
+            if (!file) { this.showToast('Please select a JSON backup file first.', 'error'); return; }
+            if (file.size > 25 * 1024 * 1024) {
+                if (input) input.value = '';
+                this.showToast('Backup file is too large (max 25 MB).', 'error');
+                return;
+            }
+            this.restoreBusy = true;
             const reader = new FileReader();
+            reader.onerror = () => {
+                this.restoreBusy = false;
+                if (input) input.value = '';
+                this.showToast('Could not read the selected file. Try moving it to local storage and selecting again.', 'error');
+            };
             reader.onload = async (e) => {
                 try {
-                    const raw = JSON.parse(e.target.result);
-                    if (!raw || !raw.transactions || !raw.settings) { this.showToast(this.t('invalid_file'), 'error'); return; }
+                    const raw = JSON.parse(String(e.target.result || ''));
+                    if (!raw || !Array.isArray(raw.transactions) || !this._isPlainObj(raw.settings)) {
+                        this.showToast(this.t('invalid_file'), 'error');
+                        return;
+                    }
                     const safe = this.validateImportedData(raw);
                     this.appData = safe;
                     await this.persistEncrypted();
+                    if (input) input.value = '';
                     this.showToast(this.t('restored_success'), 'success');
                     setTimeout(() => location.reload(), 1500);
                 } catch (err) {
                     console.warn('[Import] rejected invalid/unsafe backup file:', err);
+                    if (input) input.value = '';
                     this.showToast(this.t('invalid_file'), 'error');
+                } finally {
+                    this.restoreBusy = false;
                 }
             };
             reader.readAsText(file);
@@ -4709,7 +4868,7 @@ createApp({
         checkBackupDue() {
             if (!this.backupDue || this._backupChecked) return;
             this._backupChecked = true;
-            if (this.appData.settings.autoBackup) { this.exportJSON(); return; }
+            if (this.appData.settings.autoBackup) { this.exportJSON({ silent: true }); return; }
             const msg = this.backupDaysAgo === null ? "You haven't backed up your data yet." : `Your last backup was ${this.backupDaysAgo} days ago.`;
             this.sendLocalNotif('💾 Backup reminder', msg, 'backup-due');
         },
@@ -4782,7 +4941,14 @@ createApp({
         onCsvFile(e) {
             const file = e.target.files && e.target.files[0];
             if (!file) return;
+            if (file.size > 25 * 1024 * 1024) {
+                this.showToast('CSV file is too large (max 25 MB).', 'error');
+                return;
+            }
             const reader = new FileReader();
+            reader.onerror = () => {
+                this.showToast('Could not read the selected CSV file.', 'error');
+            };
             reader.onload = ev => {
                 try {
                     const rows = this.parseCSV(String(ev.target.result || ''));

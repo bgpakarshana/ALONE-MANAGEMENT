@@ -26,6 +26,7 @@ public class MainActivity extends BridgeActivity {
         window.setNavigationBarColor(Color.parseColor("#0b0e14"));
 
         View rootView = findViewById(android.R.id.content);
+        rootView.setBackgroundColor(Color.parseColor("#0b0e14"));
         WindowInsetsControllerCompat controller = WindowCompat.getInsetsController(window, rootView);
         if (controller != null) {
             controller.setAppearanceLightStatusBars(false);

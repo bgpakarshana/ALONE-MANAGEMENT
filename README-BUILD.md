@@ -28,8 +28,8 @@ AloneManagement-Secured/
 ## 🔧 Prerequisites (කලින් Install කරන්න)
 
 ```bash
-# Node.js install කරන්න (https://nodejs.org) - Version 18+ 
-node --version    # v18.x.x හෝ ඊට වැඩි නම් හරි
+# Node.js install කරන්න (https://nodejs.org) - Version 22+ 
+node --version    # v22.x.x හෝ ඊට වැඩි නම් හරි
 
 # Dependencies install කරන්න (Project folder ේ terminal)
 npm install

@@ -19,45 +19,55 @@
 </head>
 <body>
     <div class="container">
-        <span class="badge">Alone Management Pro</span>
+        <span class="badge">Alone Management Pro · Adults 18+</span>
         <h1>Privacy Policy</h1>
-        <p><strong>Effective Date:</strong> December 6, 2026<br>
+        <p><strong>Effective Date:</strong> December 13, 2026<br>
         <strong>Developer:</strong> B.G.P Akarshana<br>
         <strong>Contact:</strong> <a href="mailto:bgpakarshana@gmail.com">bgpakarshana@gmail.com</a></p>
 
-        <p>Alone Management Pro ("the App") is a personal finance manager designed to help you track income, expenses, budgets, loans, savings goals, trips, subscriptions, and investments while keeping your financial records under your control.</p>
+        <p>Alone Management Pro ("the App") is a personal finance tracking tool designed to help adults record and organize their income, expenses, budgets, personal debt/EMI schedules, savings goals, trips, recurring bills, and investment portfolio values. <strong>Tracking Only:</strong> The App does not originate, broker, or service loans, does not transmit money, and does not execute banking, stock, or cryptocurrency trades.</p>
 
         <h2>1. Local-First &amp; Encrypted Storage</h2>
         <ul>
-            <li>By default, your financial data and receipt images are stored locally on your device.</li>
-            <li>The App requires you to create a 6+ digit PIN. Your local financial data and local receipt cache are encrypted at rest using AES-GCM with a key derived from your PIN via PBKDF2.</li>
+            <li>By default, all financial records and receipt images are stored locally on your device.</li>
+            <li>The App requires a 6+ digit PIN. Your local financial data and local receipt cache are encrypted at rest using AES-GCM with a key derived from your PIN via PBKDF2.</li>
             <li>If you enable optional biometric unlock on supported devices, it uses WebAuthn platform authentication only to unwrap your local encryption key on-device; biometric data never leaves your device.</li>
         </ul>
 
         <h2>2. Optional Cloud Sync &amp; Account Information</h2>
         <ul>
-            <li>Cloud Sync is strictly optional. If you choose to register or sign in, we use <strong>Google Firebase Authentication</strong> (email address and authentication UID) to identify your account.</li>
-            <li>When signed in, your financial entries (transactions, trips, savings, loans, lent moneys, subscriptions, investments, wallets, categories, and settings) are stored in <strong>Google Cloud Firestore</strong>, and uploaded receipt images are stored in <strong>Google Firebase Storage</strong> under your private user path, protected by owner-only access rules.</li>
+            <li>Cloud Sync is <strong>strictly optional</strong>. You can use all core tracking, export, and local backup features offline without creating an account.</li>
+            <li>If you choose to register or sign in, we use <strong>Google Firebase Authentication</strong> (email address and authentication UID) to identify your account.</li>
+            <li>When signed in, your financial entries (transactions, trips, savings goals, personal debt/EMI records, IOU records, subscriptions, portfolio holdings, wallets, categories, and app settings) are stored in <strong>Google Cloud Firestore</strong>, and uploaded receipt photos are stored in <strong>Google Firebase Storage</strong> under your private user path, protected by owner-only access rules.</li>
             <li>Your PIN and biometric credentials are <strong>never</strong> uploaded to the cloud.</li>
         </ul>
 
-        <h2>3. Diagnostics &amp; Analytics</h2>
-        <p>The App uses Firebase Analytics to understand basic app usage and stability. No financial transaction amounts, notes, or receipt images are sent as analytics events.</p>
+        <h2>3. Diagnostics &amp; Analytics Identifiers</h2>
+        <ul>
+            <li>When connected to the internet, the App uses <strong>Google Firebase Analytics</strong> to understand basic app usage, session activity, and stability.</li>
+            <li>Firebase Analytics may automatically collect technical identifiers such as a Firebase Installation ID / Analytics app-instance identifier, device model, OS version, app version, and general interaction events.</li>
+            <li>No financial transaction amounts, personal notes, wallet names, or receipt photos are ever sent as analytics events.</li>
+        </ul>
 
-        <h2>4. Market Data &amp; Currency Requests</h2>
-        <p>When you use the Live Currency Converter or Investment Price Tracker, the App fetches public exchange rates and market quotes directly from third-party public APIs (such as jsDelivr currency data, CoinGecko, Yahoo Finance, and Metals.live). Only requested currency codes or asset ticker symbols are sent — never your personal or account information.</p>
+        <h2>4. Market Data &amp; Currency Network Requests</h2>
+        <p>When you use the Live Currency Converter or manually refresh market quotes in the Investment Portfolio Tracker, the App makes direct HTTPS requests from your device to third-party public APIs (<code>cdn.jsdelivr.net</code> for currency exchange rates, <code>api.coingecko.com</code> for crypto prices, <code>query1.finance.yahoo.com</code> for stock/ETF quotes, and <code>api.metals.live</code> for precious-metal prices).</p>
+        <ul>
+            <li>Only the requested currency codes or public ticker symbols are included in these requests — never your name, email, account ID, or financial records.</li>
+            <li>As with any standard internet request, your device's IP address and standard HTTP request headers are transmitted to those third-party API servers when fetching live quotes, subject to their respective privacy policies.</li>
+        </ul>
 
         <h2>5. Data Sharing &amp; Selling</h2>
-        <p>We do <strong>not</strong> sell, rent, or trade your personal or financial data to third parties or advertisers. Data is only processed by Google Firebase infrastructure solely to provide authentication, cloud synchronization, receipt storage, and analytics when you use those features.</p>
+        <p>We do <strong>not</strong> sell, rent, or trade your personal or financial data to third parties, data brokers, or advertisers. Data is processed only by Google Firebase infrastructure solely to provide optional authentication, cloud synchronization, receipt storage, and basic app analytics.</p>
 
         <h2>6. Data Retention &amp; Deletion</h2>
         <ul>
-            <li><strong>Local data:</strong> You can export backups (JSON/CSV) or permanently erase all local app data anytime from <em>Settings → Data Management → Reset All Data</em>, or by uninstalling the App.</li>
-            <li><strong>Cloud account &amp; cloud data:</strong> You can permanently delete your Firebase account and all associated cloud records and receipt images directly inside the App via <em>Settings → Cloud Account → Delete Account &amp; Cloud Data</em>, or by following the instructions on our <a href="./account-deletion.html">Account Deletion page</a>.</li>
+            <li><strong>Local device data:</strong> Retained locally in encrypted form until you erase it via <em>Settings → Data Management → Reset All Data</em>, overwrite it via a backup restore, or uninstall the App.</li>
+            <li><strong>Cloud backups &amp; account data:</strong> If you enable optional Cloud Sync, your synced records and receipt images are retained in Firebase for as long as your account remains active. You can permanently delete your Firebase account, all cloud records, and all receipt photos immediately inside the App via <em>Settings → Cloud Account → Delete Account &amp; Cloud Data</em>. If you no longer have access to the App, you may submit a deletion request via our <a href="./account-deletion.html">Account Deletion page</a>, which is processed within 7 days.</li>
+            <li><strong>Analytics data:</strong> Event-level and identifier-associated analytics logs collected by Firebase Analytics are automatically expired and deleted according to Google Analytics' standard retention schedule (up to 14 months).</li>
         </ul>
 
-        <h2>7. Children's Privacy</h2>
-        <p>The App is not directed to children under the age of 13, and we do not knowingly collect personal information from children under 13.</p>
+        <h2>7. Age Restriction (18+ Only)</h2>
+        <p>Alone Management Pro is intended strictly for adults aged <strong>18 years and older</strong>. The App is not directed to anyone under 18, and we do not knowingly collect personal information from individuals under the age of 18. If you believe a person under 18 has registered an optional Cloud Sync account, please contact <a href="mailto:bgpakarshana@gmail.com">bgpakarshana@gmail.com</a> so we can promptly delete the account and associated cloud data.</p>
 
         <h2>8. Changes to This Policy</h2>
         <p>We may update this Privacy Policy from time to time. Updates will be posted on this page with an updated effective date.</p>
